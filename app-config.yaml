@@ -14,6 +14,9 @@ app:
         config:
           path: /
 
+    # Entities come only from declared locations, so there is nothing to unregister.
+    - entity-context-menu-item:catalog/unregister-entity: false
+
     # Visit tracking records which pages users navigate to and is disabled by default.
     # Enable it to populate the Most Visited and Recently Visited widgets on the Home page.
     # Visit data is stored via UserSettings storage if available, otherwise browser localStorage.
@@ -107,8 +110,8 @@ backend:
   baseUrl: http://localhost:7007
   listen:
     port: 7007
-    # Uncomment the following host directive to bind to specific interfaces
-    # host: 127.0.0.1
+    # Only this machine can reach the backend: guest sign-in needs no password.
+    host: 127.0.0.1
   csp:
     connect-src: ["'self'", 'http:', 'https:']
     # Content-Security-Policy directives follow the Helmet format: https://helmetjs.github.io/#reference
@@ -128,6 +131,11 @@ backend:
       - auth
       - catalog
       - scaffolder
+    # The write actions would always fail: the catalog is read-only.
+    filter:
+      exclude:
+        - id: 'catalog:register-entity'
+        - id: 'catalog:unregister-entity'
   # workingDirectory: /tmp # Use this to configure a working directory for the scaffolder, defaults to the OS temp-dir
 
 integrations:
@@ -182,12 +190,16 @@ scaffolder:
   # see https://backstage.io/docs/features/software-templates/configuration for software template options
 
 catalog:
-  import:
-    entityFilename: catalog-info.yaml
-    pullRequestBranchName: backstage-integration
+  # Declared locations are the only way entities get in: the backend refuses
+  # creating, updating and deleting locations at runtime.
+  readonly: true
   rules:
     - allow: [Component, System, API, Resource, Location]
   locations:
+    # This repository's own component
+    - type: file
+      target: ../../catalog-info.yaml
+
     # Local example data, file locations are relative to the backend process, typically `packages/backend`
     - type: file
       target: ../../examples/entities.yaml
