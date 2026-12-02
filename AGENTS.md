@@ -55,6 +55,8 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
   it names the expected cause, not a missing selector. An unchanged failure
   count can hide wrong failures.
 - Assert the specific error, not just any error.
+- While iterating on browser tests, follow the `run-browser-tests` skill
+  (`.agents/skills/run-browser-tests/SKILL.md`).
 
 ## Rules
 
