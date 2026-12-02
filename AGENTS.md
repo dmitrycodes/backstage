@@ -28,9 +28,15 @@ CI=true yarn test:all
 CI=true yarn test:e2e
 ```
 
-If you can't run one of these commands (for example, there is no Chrome, or ports
-3000 and 7007 can't be opened), report the command and the error. Never report it
-as passed.
+Run each command on its own and report its own exit status, not the status of a
+command it was piped into. If you can't run one (for example, there is no
+Chrome, or ports 3000 and 7007 can't be opened), report the command and the
+error. Never report it as passed.
+
+## Shell
+
+The local shell is zsh on macOS. Quote URLs and brackets, there is no GNU
+`timeout`, and `sed -i` needs a suffix (`sed -i ''`).
 
 ## Frontend
 
@@ -43,6 +49,12 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
   to the source.
 - Browser tests: the `e2e-tests/` folder of the package under test, such as
   `packages/app/e2e-tests/` or `plugins/<name>/e2e-tests/`.
+- Before writing selectors for a browser test, open the real page and read the
+  roles and names of its elements.
+- When a new test fails on its first run, read each failure message. Check that
+  it names the expected cause, not a missing selector. An unchanged failure
+  count can hide wrong failures.
+- Assert the specific error, not just any error.
 
 ## Rules
 
@@ -60,5 +72,7 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
 
 ## When stuck
 
-Don't guess. Stop, and don't wait for a reply mid-task: end the run and say what
-is unclear in your final answer, or in the PR description if there is a PR.
+Don't guess. Stop and end the run, then say what is unclear in your final
+answer, or in the PR description if there is a PR. Wait for a reply mid-task
+only if the task asks for a checkpoint, such as a plan to approve. If the task
+prompt conflicts with these instructions, say so.
