@@ -72,9 +72,41 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
 - Never skip or delete a test to get a passing run.
 - Put no secrets in code or config. Reference them as `${ENV_VAR}`.
 
+## When asked to implement an issue
+
+1. Read the issue with `gh issue view N`, including its criteria.
+2. Work to the end without waiting for a reply.
+3. Check each criterion.
+4. Run each command in "Definition of done" and note the result of each one.
+5. Open a pull request that closes the issue (`Closes #N`). The branch name
+   contains the issue number. Fill in `.github/pull_request_template.md` for the
+   description, including the result of each command from step 4.
+
+Never report a criterion as done unless you checked it. If you cannot check
+one, report it as "could not check" and give the reason.
+
+List every choice the issue did not specify, such as a version, a name or a
+tool, under "Not checked or unclear" in the pull request description.
+
+## When asked to address the comments on a pull request
+
+1. Read all the comments and reviews: `gh pr view N --comments` for the
+   conversation, `gh pr view N --json reviews` for the reviews and
+   `gh api repos/{owner}/{repo}/pulls/N/comments` for the inline comments.
+2. Make only the changes the comments ask for.
+3. Run each command in "Definition of done".
+4. Push to the same branch.
+5. Post one comment on the pull request saying what changed for each comment.
+   Update the description so its checks section matches the latest run.
+
+If a comment is unclear or conflicts with the issue, don't guess: reply on the
+pull request saying what is unclear and change nothing for that comment.
+
 ## When stuck
 
-Don't guess. Stop and end the run, then say what is unclear in your final
-answer, or in the PR description if there is a PR. Wait for a reply mid-task
-only if the task asks for a checkpoint, such as a plan to approve. If the task
-prompt conflicts with these instructions, say so.
+Don't guess. If an issue is unclear, open no pull request, comment on the issue
+saying what is unclear, and end the run. For anything else that is unclear,
+stop and end the run, then say what is unclear in your final answer, or in the
+PR description if there is a PR. Wait for a reply mid-task only if the task asks
+for a checkpoint, such as a plan to approve. If the task prompt conflicts with
+these instructions, say so.
