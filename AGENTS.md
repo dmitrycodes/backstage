@@ -83,23 +83,31 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
 5. Open a pull request that closes the issue (`Closes #N`). The branch name
    contains the issue number. Fill in `.github/pull_request_template.md` for the
    description, including the result of each command from step 4.
+6. End the run. Don't wait for the pull request's checks. The required checks
+   decide whether the pull request can merge.
 
 Never report a criterion as done unless you checked it. If you cannot check
-one, report it as "could not check" and give the reason.
+one, report it as "could not check" and give the reason. If only CI can check
+it, report it as "could not check: left to CI".
 
 List every choice the issue did not specify, such as a version, a name or a
 tool, under "Not checked or unclear" in the pull request description.
 
-## When asked to address the comments on a pull request
+## When asked to address the comments and failing checks on a pull request
 
 1. Read all the comments and reviews: `gh pr view N --comments` for the
    conversation, `gh pr view N --json reviews` for the reviews and
-   `gh api repos/{owner}/{repo}/pulls/N/comments` for the inline comments.
-2. Make only the changes the comments ask for.
+   `gh api repos/{owner}/{repo}/pulls/N/comments` for the inline comments. See
+   which checks failed with `gh pr checks N` and read the log of a failed run
+   with `gh run view --log-failed`. Look up the exact option in `gh ... --help`,
+   don't assume.
+2. Make only the changes the comments ask for and those needed to make the
+   failed checks pass.
 3. Run each command in "Definition of done".
 4. Push to the same branch.
-5. Post one comment on the pull request saying what changed for each comment.
-   Update the description so its checks section matches the latest run.
+5. Post one comment on the pull request saying what changed for each comment and
+   for each failed check. Update the description so its checks section matches
+   the latest run.
 
 If a comment is unclear or conflicts with the issue, don't guess: reply on the
 pull request saying what is unclear and change nothing for that comment.
