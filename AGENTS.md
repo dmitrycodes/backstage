@@ -99,7 +99,8 @@ tool, under "Not checked or unclear" in the pull request description.
    conversation, `gh pr view N --json reviews` for the reviews and
    `gh api repos/{owner}/{repo}/pulls/N/comments` for the inline comments. See
    which checks failed with `gh pr checks N` and read the log of a failed run
-   with `gh run view`. Look up the exact option in `gh ... --help`, don't assume.
+   with `gh run view --log-failed`. Look up the exact option in `gh ... --help`,
+   don't assume.
 2. Make only the changes the comments ask for and those needed to make the
    failed checks pass.
 3. Run each command in "Definition of done".
