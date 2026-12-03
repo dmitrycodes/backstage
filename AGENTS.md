@@ -62,7 +62,7 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
 
 - Every behaviour change comes with a test that fails without it.
 - Keep to one change per PR, with no unrelated files.
-- Don't edit these unless the spec asks for it:
+- Don't edit these unless the issue asks for it:
   - `AGENTS.md` and `CLAUDE.md`
   - `.github/`
   - `.yarnrc.yml`, `.nvmrc` and `.pre-commit-config.yaml`
