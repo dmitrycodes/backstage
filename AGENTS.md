@@ -71,6 +71,8 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
   - `package.json` scripts
 - Never skip or delete a test to get a passing run.
 - Put no secrets in code or config. Reference them as `${ENV_VAR}`.
+- When adding or changing a GitHub Action, pin it to a full commit SHA at its
+  latest release, checked on GitHub, not from memory.
 
 ## When asked to implement an issue
 
