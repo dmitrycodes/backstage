@@ -70,6 +70,9 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
   - lint or TypeScript config
   - `package.json` scripts
 - Never skip or delete a test to get a passing run.
+- Change files with the file tools (edit to change, write to create), not a
+  Python, `sed` or `awk` script. If one can't be avoided, its search text must
+  occur exactly once.
 - Put no secrets in code or config. Reference them as `${ENV_VAR}`.
 - When adding or changing a GitHub Action, pin it to a full commit SHA at its
   latest release, checked on GitHub, not from memory.
@@ -83,16 +86,12 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
 5. Open a pull request that closes the issue (`Closes #N`). The branch name
    contains the issue number. Fill in `.github/pull_request_template.md` for the
    description, including the result of each command from step 4.
-   Write it with the file-writing tool, not `cat`, `echo` or a heredoc, and
-   pass it with `--body-file` once it exists and is not empty.
+   Write it with the file-writing tool, not `cat`, `echo` or a heredoc, and pass
+   it with `--body-file`. Run `git commit`, `git push` and `gh pr create` one at
+   a time, never piped. Run `gh pr create` only if the file exists, is not empty
+   and is not in the same call as, or right after, an unchecked command.
 6. End the run. Don't wait for the pull request's checks. The required checks
    decide whether the pull request can merge.
-
-Change files with the file tools (edit to change, write to create), not a
-Python, `sed` or `awk` script; if one can't be avoided, its search text must
-occur exactly once. Run committing, pushing and creating the pull request
-separately, checking each result first. Don't pipe `git push` or `gh pr create`:
-a pipe hides a failure.
 
 Never report a criterion as done unless you checked it. If you cannot check
 one, report it as "could not check" and give the reason. If only CI can check
@@ -116,8 +115,8 @@ tool, under "Not checked or unclear" in the pull request description.
 5. Post one comment on the pull request saying what changed for each comment and
    for each failed check. Update the description so its checks section matches
    the latest run.
-   Write it with the file-writing tool; once it exists and is not empty, apply
-   it with `gh pr edit --body-file` after checking the last result.
+   Write it with the file-writing tool; run `gh pr edit` with `--body-file`
+   only if the file exists, is not empty and follows no unchecked command.
 
 If a comment is unclear or conflicts with the issue, don't guess: reply on the
 pull request saying what is unclear and change nothing for that comment.
