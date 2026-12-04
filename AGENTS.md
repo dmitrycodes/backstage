@@ -83,8 +83,16 @@ Build with `@backstage/frontend-plugin-api`, not the legacy plugin APIs such as
 5. Open a pull request that closes the issue (`Closes #N`). The branch name
    contains the issue number. Fill in `.github/pull_request_template.md` for the
    description, including the result of each command from step 4.
+   Write it with the file-writing tool, not `cat`, `echo` or a heredoc, and
+   pass it with `--body-file` once it exists and is not empty.
 6. End the run. Don't wait for the pull request's checks. The required checks
    decide whether the pull request can merge.
+
+Change files with the file tools (edit to change, write to create), not a
+Python, `sed` or `awk` script; if one can't be avoided, its search text must
+occur exactly once. Run committing, pushing and creating the pull request
+separately, checking each result first. Don't pipe `git push` or `gh pr create`:
+a pipe hides a failure.
 
 Never report a criterion as done unless you checked it. If you cannot check
 one, report it as "could not check" and give the reason. If only CI can check
@@ -108,6 +116,8 @@ tool, under "Not checked or unclear" in the pull request description.
 5. Post one comment on the pull request saying what changed for each comment and
    for each failed check. Update the description so its checks section matches
    the latest run.
+   Write it with the file-writing tool; once it exists and is not empty, apply
+   it with `gh pr edit --body-file` after checking the last result.
 
 If a comment is unclear or conflicts with the issue, don't guess: reply on the
 pull request saying what is unclear and change nothing for that comment.
